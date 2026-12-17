@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: Api-gateway
+  main:
+    web-application-type: reactive
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: customer-services
+              uri: lb://Customer-services
+              predicates:
+                - Path=/api/v1/Customers/**
+              filters:
+                - AddRequestHeader=X-Source, gateway
+                - AddResponseHeader=X-Handled-By, edge-gateway
+server:
+  port: 8080
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: Eureka-server
+server:
+  port: 8761
+#Cấu hình
+eureka:
+  client:
+    register-with-eureka: false #tắt đi chế độ tự đăng ký chính mình
+    fetch-registry: false # không lấy các eureka client về eureka server làm gì
